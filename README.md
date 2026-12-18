@@ -6,7 +6,7 @@ MancosGames es una web que reúne en un solo sitio los mejores juegos *free-to-p
 
 Proyecto Endterm del módulo **M04/0373 Lenguajes de marcas y sistemas de gestión de información** (CFGS ASIR).
 
-🔗 **Web publicada:** _pendiente_
+🔗 **Web publicada:** https://mancosgames.vercel.app/
 🔗 **Repositorio:** https://github.com/Drrez23/m04-endterm
 
 ---
@@ -26,7 +26,7 @@ Proyecto Endterm del módulo **M04/0373 Lenguajes de marcas y sistemas de gesti�
 | Tipografía principal | Orbitron. H1 32px (44px escritorio), H2 28px (30px escritorio), H3 18px |
 | Tipografía secundaria | Roboto, párrafo 16px (1rem) |
 | Repositorio GitHub | https://github.com/Drrez23/m04-endterm |
-| Despliegue Vercel | _pendiente_ |
+| Despliegue Vercel | https://mancosgames.vercel.app/ |
 
 ---
 
