@@ -1,0 +1,690 @@
+/* =========================================================
+   MancosGames - Hoja de estilos
+   ========================================================= */
+
+
+/* ========== 1. VARIABLES (colores, fuentes, medidas) ========== */
+:root {
+    /* Paleta base */
+    --primario: #512DA8;
+    --primario-claro: #673AB7;
+    --suave: #D1C4E9;
+    --acento: #607D8B;
+
+    /* Colores del modo claro */
+    --color-fondo: #ffffff;
+    --color-superficie: #ffffff;      /* fondo de tarjetas, tabla, formulario */
+    --color-texto: #212121;
+    --color-texto-suave: #757575;
+    --color-borde: #BDBDBD;
+    --color-cabecera: var(--primario);        /* cabecera y pie */
+    --color-texto-cabecera: #ffffff;
+    --color-menu: var(--suave);               /* panel del menú y preview */
+    --color-boton: var(--primario);
+    --color-boton-hover: var(--primario-claro);
+    --color-texto-boton: #ffffff;
+    --color-enlace: var(--primario);
+    --color-etiqueta-fondo: var(--suave);     /* etiqueta de género */
+    --color-etiqueta-texto: var(--primario);
+    --color-fila: #F3EFFA;                    /* filas pares de la tabla */
+    --color-acento: var(--acento);
+    --color-error: #C62828;
+
+    /* Tipografías */
+    --fuente-titulos: "Orbitron", sans-serif;
+    --fuente-texto: "Roboto", Arial, sans-serif;
+
+    /* Medidas que se repiten */
+    --radio: 0.75rem;                 /* esquinas redondeadas */
+    --espacio: 1rem;
+    --ancho-max: 68.75rem;            /* 1100 px */
+    --tam-toque: 3rem;                /* tamaño mínimo de botones e inputs (48 px) */
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== MODO OSCURO ==========
+   JS añade la clase "oscuro" al <body> al pulsar el botón 🌙.*/
+body.oscuro {
+    --color-fondo: #121212;
+    --color-superficie: #1E1E1E;
+    --color-texto: #EEEEEE;
+    --color-texto-suave: #B0B0B0;
+    --color-borde: #424242;
+    --color-cabecera: #311B92;        /* morado muy oscuro */
+    --color-texto-cabecera: #ffffff;
+    --color-menu: #2A2045;
+    --color-boton: #7E57C2;
+    --color-boton-hover: var(--primario-claro);
+    --color-texto-boton: #ffffff;
+    --color-enlace: #B39DDB;          /* morado claro: se lee bien sobre oscuro */
+    --color-etiqueta-fondo: #311B92;
+    --color-etiqueta-texto: var(--suave);
+    --color-fila: #262626;
+    --color-acento: #90A4AE;
+    --color-error: #EF9A9A;
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ========== 2. RESET ========== */
+
+/* box-sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1, h2, h3,
+p,
+ul,
+figure {
+    margin: 0;
+}
+
+/* Las imágenes nunca se salen de su contenedor */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Los botones y campos heredan la fuente de la página */
+button,
+input,
+select {
+    font: inherit;
+    min-height: var(--tam-toque);
+}
+
+/* El atributo hidden siempre oculta, aunque otra regla diga lo contrario */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========== 3. ESTILOS GENERALES ========== */
+
+html {
+    scroll-behavior: smooth;          /* tipo desplazamiento */
+}
+
+body {
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    transition: background-color 0.3s, color 0.3s;   /* cambio de tema suave */
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulos);
+    line-height: 1.2;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+h3 { font-size: 1.1rem; }
+
+a {
+    color: var(--color-enlace);
+}
+
+/* Contorno visible al navegar con el teclado */
+:focus-visible {
+    outline: 0.1875rem solid var(--color-enlace);
+    outline-offset: 0.125rem;
+}
+
+/* Contenedor central, limita el ancho y deja margen a los lados */
+main {
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 0 var(--espacio);
+}
+
+/* Cada sección del contenido */
+.seccion {
+    padding: 2.5rem 0;
+}
+
+.seccion > p {
+    color: var(--color-texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+/* Para que al saltar a una sección desde el menú no quede tapada por la cabecera */
+section[id] {
+    scroll-margin-top: 5rem;
+}
+
+/* Mensajes de estado */
+.estado {
+    padding: 1rem;
+    color: var(--color-texto-suave);
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* ========== 4. BOTONES ==========
+   .boton sirve tanto para <a> como para <button> */
+.boton {
+    display: inline-flex;             /* flex para centrar el texto en vertical */
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tam-toque);
+    padding: 0.6rem 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    color: var(--color-texto-boton);
+    background-color: var(--color-boton);
+    border: 2px solid var(--color-boton);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.boton:hover {
+    background-color: var(--color-boton-hover);
+    border-color: var(--color-boton-hover);
+    transform: translateY(-0.125rem); /* pequeño salto al pasar el ratón */
+}
+
+/* Modificador: botón grande (el de "¡Avísame!") */
+.boton--grande {
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+}
+
+
+/* ========== 5. CABECERA ==========
+   Flex: logo+título a la izquierda y botón ☰ a la derecha. */
+.cabecera {
+    position: sticky;                 /* se queda fija arriba al hacer scroll */
+    top: 0;
+    z-index: 10;                    
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem var(--espacio);
+    background-color: var(--color-cabecera);
+    color: var(--color-texto-cabecera);
+    box-shadow: var(--sombra);
+}
+
+/* Dentro de la cabecera el contorno de foco es blanco para que se vea */
+.cabecera :focus-visible,
+.pie :focus-visible {
+    outline-color: #ffffff;
+}
+
+/* Enlace con el logo pequeño y el nombre */
+.cabecera__marca {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cabecera__logo {
+    width: auto;
+    height: 3rem;
+}
+
+.cabecera__titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Botón ☰ (solo se ve en el móvil) */
+.btn-menu {
+    min-width: var(--tam-toque);
+    font-size: 1.5rem;
+    color: inherit;
+    background: transparent;
+    border: 2px solid currentColor;   /* borde del mismo color que el texto */
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+
+/* ========== 6. MENÚ (móvil) ==========
+   Plegado por defecto. */
+.menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;                      /* ocupa toda la línea, debajo del logo */
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--color-menu);
+    border-radius: var(--radio);
+}
+
+/* Menú abierto: "+" selecciona el elemento que va justo después */
+.btn-menu[aria-expanded="true"] + .menu {
+    display: flex;
+}
+
+/* Flex en columna: un enlace debajo de otro */
+.menu__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada enlace parece un botón grande */
+.menu__enlace {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tam-toque);
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-enlace);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu__enlace:hover {
+    color: var(--color-texto-boton);
+    background-color: var(--color-boton);
+}
+
+/* Botón 🌙 de modo oscuro (dentro del menú: en el móvil solo se ve con el menú abierto) */
+.btn-tema {
+    align-self: flex-end;             /* a la derecha del panel, como en el boceto */
+    min-width: var(--tam-toque);
+    font-size: 1.25rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+
+/* ========== 7. INICIO (hero) ==========
+   Logo grande centrado, título y frase */
+.hero {
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.hero__logo {
+    width: 100%;
+    max-width: 15rem;                 
+    margin: 0 auto 1rem;              
+}
+
+.hero__titulo {
+    color: var(--color-enlace);
+    margin-bottom: 0.75rem;
+}
+
+.hero__frase {
+    max-width: 40rem;
+    margin: 0 auto;
+    color: var(--color-texto-suave);
+}
+
+/* Caja "Gratis hoy" con los 2 primeros regalos */
+.preview {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    text-align: left;
+    background-color: var(--color-menu);
+    border-radius: var(--radio);
+}
+
+.preview__titulo {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.preview__lista {
+    display: grid;
+    gap: 1rem;
+}
+
+
+/* ========== 8. TABLA TOP 5 ========== */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;       
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    font-size: 0.9rem;
+}
+
+.tabla caption {
+    padding: 0.5rem 0;
+    font-weight: 700;
+    text-align: left;
+    color: var(--color-texto-suave);
+}
+
+.tabla th,
+.tabla td {
+    padding: 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* Cabecera de la tabla */
+.tabla th {
+    color: var(--color-texto-boton);
+    background-color: var(--color-boton);
+    border-bottom: 3px solid var(--color-acento);
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: var(--color-fila);
+}
+
+.tabla td:first-child {
+    font-weight: 700;
+}
+
+
+/* ========== 9. BUSCADOR ========== */
+.buscador {
+    display: flex;
+    flex-direction: column;           
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.buscador label {
+    font-weight: 700;
+}
+
+/* Estilo común de todos los campos */
+.buscador input,
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 0 1rem;
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+/* Al escribir, el borde se pone morado */
+.buscador input:focus,
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--color-enlace);
+}
+
+
+/* ========== 10. TARJETAS (catálogo y regalos) ==========
+   Grid: en el móvil una columna */
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;                 
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-0.25rem);
+    border-color: var(--color-acento);
+}
+
+/* Imagen en formato 16:9, recortada para que no se deforme */
+.tarjeta__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--color-menu);   /* color de relleno mientras carga */
+}
+
+/* Texto de la tarjeta: nombre, etiqueta y botón en columna */
+.tarjeta__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-grow: 1;                     /* ocupa el alto que sobra */
+    padding: 1rem;
+}
+
+/* Etiqueta de género con forma de "pastilla" */
+.etiqueta {
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-etiqueta-texto);
+    background-color: var(--color-etiqueta-fondo);
+    border-radius: 1rem;
+}
+
+/* El botón "Jugar" baja al final y ocupa todo el ancho */
+.tarjeta .boton {
+    align-self: stretch;
+    margin-top: auto;
+}
+
+
+/* ========== 11. FORMULARIO ========== */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+/* Cada campo: texto encima, input debajo */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.campo label {
+    font-weight: 700;
+}
+
+/* Si el dato está mal (después de escribir), borde rojo */
+.campo input:user-invalid,
+.campo select:user-invalid {
+    border-color: var(--color-error);
+}
+
+/* Mensaje que JS muestra al enviar */
+.mensaje {
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-enlace);
+}
+
+
+/* ========== 12. PIE DE PÁGINA ==========
+   En el móvil: texto y botón uno debajo de otro */
+.pie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 2rem var(--espacio);
+    text-align: center;
+    color: var(--color-texto-cabecera);
+    background-color: var(--color-cabecera);
+}
+
+.pie p {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Botón del pie en claro para que destaque sobre el morado */
+.pie .boton {
+    color: var(--color-enlace);
+    background-color: var(--color-superficie);
+    border-color: var(--color-superficie);
+}
+
+.pie .boton:hover {
+    background-color: var(--color-menu);
+    border-color: var(--color-menu);
+}
+
+
+/* ========== 13. ESCRITORIO (48rem = 768 px o más) ==========
+   
+@media (min-width: 48rem) {
+
+    /* Cabecera y pie: el contenido se alinea con el ancho de <main> */
+    .cabecera,
+    .pie {
+        padding-left: max(var(--espacio), (100% - var(--ancho-max)) / 2);
+        padding-right: max(var(--espacio), (100% - var(--ancho-max)) / 2);
+    }
+
+    /* El ☰ ya no hace falta */
+    .btn-menu {
+        display: none;
+    }
+
+    /* El menú siempre visible y en fila */
+    .menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        padding: 0;
+        margin: 0;
+        background: none;
+    }
+
+    .menu__lista {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    /* Enlaces sin caja: texto blanco sobre la cabecera */
+    .menu__enlace {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+        color: var(--color-texto-cabecera);
+        background: none;
+        border: none;
+    }
+
+    .menu__enlace:hover {
+        background-color: var(--color-boton-hover);
+    }
+
+    .btn-tema {
+        align-self: center;
+    }
+
+    h1 { font-size: 2.75rem; }
+    h2 { font-size: 1.9rem; }
+
+    /* Preview: los 2 regalos uno al lado del otro */
+    .preview__lista {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tabla {
+        font-size: 1rem;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 0.8rem 1rem;
+    }
+
+    /* Buscador más estrecho */
+    .buscador {
+        max-width: 30rem;
+    }
+
+    /* Tarjetas: tantas columnas como quepan, mínimo 15rem cada una */
+    .tarjetas {
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    }
+
+    /* Pie: texto a la izquierda y botón a la derecha */
+    .pie {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+
+/* ========== PÁGINA "APÓYANOS" (en obras) ==========
+   Página no funcional */
+.en-obras {
+    position: relative;           
+    overflow: hidden;                 
+    max-width: 37.5rem;               
+    margin: 3rem auto;
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    background-color: var(--color-superficie);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+/* Franja de obras */
+.en-obras::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.875rem;                 /* 14 px */
+    background: repeating-linear-gradient(
+        45deg,
+        var(--color-boton) 0 1rem,
+        var(--color-menu) 1rem 2rem
+    );
+}
+
+.en-obras h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.en-obras p {
+    margin-bottom: 2rem;
+}
