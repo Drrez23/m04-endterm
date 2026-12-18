@@ -204,7 +204,7 @@ async function cargarRegalos() {
 
         const regalos = await respuesta.json();
 
-        if (regalos.length === 0) {
+        if (!Array.isArray(regalos) || regalos.length === 0) {
             mostrarEstado(listaRegalos, "Ahora mismo no hay juegos regalados. ¡Vuelve pronto!");
             if (previewRegalos) mostrarEstado(previewRegalos, "Hoy no hay regalos.");
             return;
@@ -242,6 +242,12 @@ if (formAvisame) {
         const nombre = document.getElementById("nombre").value.trim();
         const juego = document.getElementById("juego").value.trim();
         const plataforma = document.getElementById("plataforma").value;
+
+        // Evita enviar campos con solo espacios
+        if (nombre === "" || juego === "") {
+            mensajeForm.textContent = "Escribe tu nombre y el juego (no valen solo espacios).";
+            return;
+        }
 
         mensajeForm.textContent =
             "¡Gracias, " + nombre + "! Te avisaremos cuando " + juego +
