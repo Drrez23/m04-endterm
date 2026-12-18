@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- lang="es": le dice al navegador (y a los lectores de pantalla) que la página está en español -->
+<html lang="es">
+
+<head>
+    <!-- Metadatos -->
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="MancosGames: Juegos gratis para mancos y no tan mancos.">
+
+    <title>MancosGames | Juegos gratis para mancos y no tan mancos</title>
+
+    <link rel="icon" href="assets/logo_2.png" type="image/png">
+
+    <!-- Tipografías de Google Fonts: Orbitron y Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos y JavaScript -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <a href="#inicio" class="cabecera__marca">
+            <img src="assets/logo_2.png" alt="Logo de MancosGames" class="cabecera__logo" width="50" height="60">
+            <span class="cabecera__titulo">MancosGames</span>
+        </a>
+
+        <!-- Botón ☰ para abrir/cerrar el menú en el MÓVIL -->
+        <button id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <!-- Barra de navegación (#id) -->
+        <nav id="menu-principal" class="menu" aria-label="Menú principal">
+            <ul class="menu__lista">
+                <li><a href="#top5" class="menu__enlace">Top 5 juegos F2P</a></li>
+                <li><a href="#catalogo" class="menu__enlace">Catálogo F2P</a></li>
+                <li><a href="#regalos" class="menu__enlace">Regalos</a></li>
+                <li><a href="#avisame" class="menu__enlace">Avísame cuando esté gratis</a></li>
+                <!-- Este enlace va a OTRA página del sitio -->
+                <li><a href="apoyanos.html" class="menu__enlace">Apóyanos</a></li>
+            </ul>
+            <!-- Botón de modo oscuro -->
+            <button id="btn-tema" class="btn-tema" aria-label="Cambiar a modo oscuro">🌙</button>
+        </nav>
+    </header>
+
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main>
+
+        <!-- Logo + Frase -->
+        <section id="inicio" class="hero">
+            <img src="assets/logo.png" alt="Logo grande de MancosGames" class="hero__logo" width="512" height="512">
+            <h1 class="hero__titulo">MancosGames</h1>
+            <p class="hero__frase">
+                Aquí tenemos todos los juegos free-to-play y los que están regalando en este momento,
+                para gamers mancos y no tan mancos.
+            </p>
+
+            <!-- Preview: los 2 primeros regalos de la API -->
+            <div class="preview">
+                <h2 class="preview__titulo">Gratis hoy</h2>
+                <div id="preview-regalos" class="preview__lista">
+                    <p class="estado">Cargando regalos…</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ----- TOP 5: TABLA ----- -->
+        <section id="top5" class="seccion">
+            <h2>Top 5 juegos F2P</h2>
+            <p>Los cinco gratuitos que más recomendamos en MancosGames.</p>
+
+            <table class="tabla">
+                <caption>Top 5 juegos free-to-play recomendados</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Juego</th>
+                        <th scope="col">Género</th>
+                        <th scope="col">Plataformas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Fortnite</td><td>Battle Royale</td><td>PC, PlayStation, Xbox, Switch, Móvil</td></tr>
+                    <tr><td>Valorant</td><td>Shooter táctico</td><td>PC, PlayStation, Xbox</td></tr>
+                    <tr><td>League of Legends</td><td>MOBA</td><td>PC</td></tr>
+                    <tr><td>Rocket League</td><td>Deportes</td><td>PC, PlayStation, Xbox, Switch</td></tr>
+                    <tr><td>Warframe</td><td>Acción</td><td>PC, PlayStation, Xbox, Switch</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <!-- ----- CATÁLOGO: buscador + tarjetas ----- -->
+        <section id="catalogo" class="seccion">
+            <h2>Catálogo F2P</h2>
+            <p>Busca tu juego por nombre o por género.</p>
+
+            <!-- label unido al input con for/id: al pulsar el texto se activa el campo -->
+            <div class="buscador">
+                <label for="buscador">Buscar juego</label>
+                <input type="search" id="buscador" placeholder="Ej: shooter, Fortnite..." autocomplete="off">
+            </div>
+
+            <!-- Mensaje que JS muestra si no hay resultados -->
+            <p id="sin-resultados" class="estado" hidden>No hemos encontrado ningún juego. ¡Prueba con otra palabra!</p>
+
+            <!-- Cada tarjeta es un <article> (contenido independiente)
+                 data-genero guarda el género del juego para que JS pueda filtrar
+                 las tarjetas con el buscador -->
+            <div id="lista-juegos" class="tarjetas">
+
+                <article class="tarjeta" data-genero="battle royale">
+                    <img src="assets/juegos/fortnite.jpg" alt="Portada de Fortnite" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Fortnite</h3>
+                        <span class="etiqueta">Battle Royale</span>
+                        <a href="https://www.fortnite.com" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="shooter táctico">
+                    <img src="assets/juegos/valorant.jpg" alt="Portada de Valorant" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Valorant</h3>
+                        <span class="etiqueta">Shooter táctico</span>
+                        <a href="https://playvalorant.com" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="moba">
+                    <img src="assets/juegos/lol.jpg" alt="Portada de League of Legends" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">League of Legends</h3>
+                        <span class="etiqueta">MOBA</span>
+                        <a href="https://www.leagueoflegends.com" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="deportes">
+                    <img src="assets/juegos/rocket-league.jpg" alt="Portada de Rocket League" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Rocket League</h3>
+                        <span class="etiqueta">Deportes</span>
+                        <a href="https://www.rocketleague.com" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="acción">
+                    <img src="assets/juegos/warframe.jpg" alt="Portada de Warframe" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Warframe</h3>
+                        <span class="etiqueta">Acción</span>
+                        <a href="https://www.warframe.com" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="battle royale">
+                    <img src="assets/juegos/apex.jpg" alt="Portada de Apex Legends" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Apex Legends</h3>
+                        <span class="etiqueta">Battle Royale</span>
+                        <a href="https://www.ea.com/games/apex-legends" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="rpg">
+                    <img src="assets/juegos/genshin.jpg" alt="Portada de Genshin Impact" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Genshin Impact</h3>
+                        <span class="etiqueta">RPG</span>
+                        <a href="https://genshin.hoyoverse.com" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta" data-genero="shooter táctico">
+                    <img src="assets/juegos/cs2.jpg" alt="Portada de Counter-Strike 2" class="tarjeta__img" width="400" height="225" loading="lazy">
+                    <div class="tarjeta__info">
+                        <h3 class="tarjeta__nombre">Counter-Strike 2</h3>
+                        <span class="etiqueta">Shooter táctico</span>
+                        <a href="https://www.counter-strike.net" class="boton" target="_blank" rel="noopener">Jugar</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- ----- REGALOS: los rellena JavaScript con la API ----- -->
+        <section id="regalos" class="seccion">
+            <h2>Juegos que están regalando ahora</h2>
+            <p>Datos en tiempo real de <a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a>.</p>
+
+            <!-- aria-live -->
+            <div id="lista-regalos" class="tarjetas" aria-live="polite">
+                <p class="estado">Cargando regalos…</p>
+            </div>
+        </section>
+
+
+        <!-- ----- FORMULARIO: "Avísame cuando esté gratis" ----- -->
+        <section id="avisame" class="seccion">
+            <h2>Avísame cuando esté gratis</h2>
+            <p>Dinos qué juego quieres y te avisaremos cuando lo regalen.</p>
+
+            <!-- Validación NATIVA -->
+            <form id="form-avisame" class="formulario">
+
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required minlength="2" placeholder="Tu nombre">
+                </div>
+
+                <div class="campo">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="tucorreo@ejemplo.com">
+                </div>
+
+                <!-- Menú desplegable -->
+                <div class="campo">
+                    <label for="plataforma">Plataforma</label>
+                    <select id="plataforma" name="plataforma" required>
+                        <option value="">-- Elige una plataforma --</option>
+                        <option value="PC">PC</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                        <option value="Switch">Nintendo Switch</option>
+                        <option value="cualquier plataforma">Cualquiera</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="juego">Nombre del juego</label>
+                    <input type="text" id="juego" name="juego" required placeholder="Ej: Elden Ring">
+                </div>
+
+                <button type="submit" class="boton boton--grande">¡Avísame!</button>
+
+                <p id="mensaje-form" class="mensaje" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <p>© 2026 MancosGames</p>
+        <a href="apoyanos.html" class="boton">¡Apoya este proyecto!</a>
+    </footer>
+
+</body>
+
+</html>
