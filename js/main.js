@@ -1,6 +1,7 @@
 /* =========================================================
    MancosGames - JavaScript
    1. Menú ☰ (colapsar en el móvil)
+   1b. Menú activo (marca la sección que se está viendo)
    2. Modo oscuro 🌙 (se guarda en localStorage)
    3. Buscador del catálogo (filtro en tiempo real)
    4. Regalos de la API GamerPower (fetch + async/await)
@@ -30,6 +31,47 @@ if (btnMenu) {
 }
 
 
+/* ========== 1b. MENÚ ACTIVO ==========
+   Marca en el menú el enlace de la sección que se está viendo.
+   IntersectionObserver avisa cuando una sección entra en la
+   franja central de la pantalla, sin tener que escuchar el scroll. */
+const enlacesMenu = document.querySelectorAll('.menu__enlace[href^="#"]');
+
+// Quita la marca a todos los enlaces y se la pone al de la sección "id"
+function marcarEnlaceActivo(id) {
+    enlacesMenu.forEach((enlace) => {
+        const activo = enlace.getAttribute("href") === "#" + id;
+        enlace.classList.toggle("menu__enlace--activo", activo);
+
+        // aria-current: los lectores de pantalla dicen "sección actual"
+        if (activo) {
+            enlace.setAttribute("aria-current", "true");
+        } else {
+            enlace.removeAttribute("aria-current");
+        }
+    });
+}
+
+if (enlacesMenu.length > 0 && "IntersectionObserver" in window) {
+    const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+                marcarEnlaceActivo(entrada.target.id);
+            }
+        });
+    }, {
+        // Solo cuenta la franja del centro de la pantalla
+        rootMargin: "-40% 0px -55% 0px"
+    });
+
+    // Observamos todas las secciones con id (también el inicio,
+    // que no tiene enlace: así no se marca nada al estar arriba)
+    document.querySelectorAll("main section[id]").forEach((seccion) => {
+        observador.observe(seccion);
+    });
+}
+
+
 /* ========== 2. MODO OSCURO 🌙 ==========
    El CSS cambia los colores si el <body> tiene la clase "oscuro". */
 const btnTema = document.getElementById("btn-tema");
@@ -45,7 +87,9 @@ function aplicarTema(oscuro) {
 }
 
 // Al cargar la página, usamos el tema guardado (si hay)
-aplicarTema(localStorage.getItem("tema") === "oscuro");
+// Si no hay nada guardado (primera visita), el modo oscuro es el predeterminado.
+// Solo se usa el claro si el usuario lo eligió antes.
+aplicarTema(localStorage.getItem("tema") !== "claro");
 
 if (btnTema) {
     btnTema.addEventListener("click", () => {

@@ -313,6 +313,13 @@ section[id] {
     background-color: var(--color-boton);
 }
 
+/* Enlace de la sección que se está viendo (lo marca JS) */
+.menu__enlace--activo {
+    color: var(--color-texto-boton);
+    background-color: var(--color-boton);
+    border-color: var(--color-boton);
+}
+
 /* Botón 🌙 de modo oscuro (dentro del menú: en el móvil solo se ve con el menú abierto) */
 .btn-tema {
     align-self: flex-end;             /* a la derecha del panel, como en el boceto */
@@ -334,7 +341,7 @@ section[id] {
 
 .hero__logo {
     width: 100%;
-    max-width: 15rem;                 
+    max-width: 22.5rem;                 /* 1,5 veces más grande (360 px) */
     margin: 0 auto 1rem;              
 }
 
@@ -617,11 +624,18 @@ section[id] {
         background-color: var(--color-boton-hover);
     }
 
+    /* Sección actual: fondo más claro y línea blanca debajo */
+    .menu__enlace--activo {
+        background-color: var(--color-boton-hover);
+        box-shadow: inset 0 -0.2rem 0 var(--color-texto-cabecera);
+    }
+
     .btn-tema {
         align-self: center;
     }
 
     .seccion > h2 {
+        font-size: 1.9rem;
         padding-left: 0;
         border-left: none;
         color: inherit;
